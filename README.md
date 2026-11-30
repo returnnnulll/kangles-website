@@ -105,3 +105,60 @@ python3 -m http.server 8765
 | 状态覆盖 | ✅ 默认/悬停/聚焦/按下，键盘可达 |
 | 1440 / 820 / 390px | ✅ 三视口零横向溢出、唯一 h1、零 JS 错误 |
 | 反 AI 味检查表 | ✅ 12 项全部通过，0 未修复命中 |
+
+---
+
+## GitHub Pages 部署指南
+
+本站是纯静态站点，**全部资源使用相对路径**，路由采用 Hash 模式（`index.html#/home`），无需服务端重写规则，可直接部署到 GitHub Pages 的任意路径。
+
+### 方式 A：仓库设置启用（推荐）
+
+1. 将本目录内容推送到 GitHub 仓库（如 `kangles-website`）
+2. 进入仓库 **Settings → Pages**
+3. **Build and deployment** 中：
+   - Source 选择 `Deploy from a branch`
+   - Branch 选择 `main`，目录选择 `/ (root)`
+   - 点击 Save
+4. 等待 1–2 分钟，访问 `https://<用户名>.github.io/<仓库名>/`
+
+### 方式 B：GitHub Actions 自动部署
+
+创建 `.github/workflows/deploy.yml`：
+
+```yaml
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+然后在 Settings → Pages 中把 Source 改为 `GitHub Actions`。
+
+### 自定义域名（可选）
+
+在仓库根目录创建 `CNAME` 文件，内容为你的域名（如 `www.example.com`），并在 DNS 设置 CNAME 指向 `<用户名>.github.io`。
+
+### 注意事项
+
+- 若仓库名为 `<用户名>.github.io`，访问地址是 `https://<用户名>.github.io/`（根路径）
+- 若用项目仓库，地址带仓库名子路径——本站的相对路径设计已兼容
+- 字体通过 Google Fonts CDN 加载，国内访问可能较慢，可按需替换为本地字体
