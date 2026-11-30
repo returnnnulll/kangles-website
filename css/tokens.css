@@ -1,0 +1,80 @@
+/* ============================================================
+   设计令牌 · Editorial Edition
+   调性：杂志编辑 / 学术年刊
+   展示字 Noto Serif SC + Playfair Display / 正文 Noto Sans SC
+   暖纸底 + 墨蓝主色 + 朱砂红印章强调
+   ============================================================ */
+:root{
+  /* 字体族 —— 展示字为衬线，正文为内敛黑体 */
+  --font-display:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",serif;
+  --font-serif-latin:"Playfair Display",Georgia,serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* 色彩：暖纸底 / 墨蓝主 / 朱红印章 */
+  --paper:#f6f3ec;          /* 主背景：暖白纸张 */
+  --paper-deep:#eee9dd;     /* 次级纸张 */
+  --paper-card:#fbfaf6;     /* 卡片纸面 */
+  --ink:#16233a;            /* 主文字：墨蓝 */
+  --ink-soft:#3c4a61;       /* 次级文字 */
+  --ink-muted:#5a6678;      /* 弱化文字 */
+  --ink-faint:#a7afbb;      /* 编号/装饰 */
+  --rule:rgba(22,35,58,.14);/* 细规则线 */
+  --rule-strong:rgba(22,35,58,.28);
+  --seal:#b53824;           /* 朱砂红：唯一强调 */
+  --seal-deep:#932b1a;
+  --seal-soft:rgba(200,69,47,.10);
+  --navy:#12203a;           /* 深色区块底 */
+  --navy-deep:#0b1528;
+  --gold:#a98a55;           /* 辅助：古铜金，仅用于分隔装饰 */
+
+  /* 字阶 —— 1.25 模数 */
+  --fs-xs:.75rem;    /* 12 */
+  --fs-sm:.8125rem;  /* 13 */
+  --fs-base:.9375rem;/* 15 */
+  --fs-md:1.0625rem; /* 17 */
+  --fs-lg:1.25rem;   /* 20 */
+  --fs-xl:1.5rem;    /* 24 */
+  --fs-2xl:2rem;     /* 32 */
+  --fs-3xl:2.75rem;  /* 44 */
+  --fs-4xl:3.75rem;  /* 60 */
+  --fs-5xl:5.25rem;  /* 84 */
+  --fs-display:clamp(2.8rem,5.4vw,5rem);
+
+  /* 行高 */
+  --lh-tight:1.08;
+  --lh-snug:1.35;
+  --lh-normal:1.75;
+  --lh-body:1.85;
+
+  /* 字距 */
+  --ls-display:-.035em;
+  --ls-title:-.02em;
+  --ls-body:.01em;
+  --ls-caps:.18em;
+
+  /* 间距梯度 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
+  --sp-6:32px; --sp-7:40px; --sp-8:48px; --sp-9:64px; --sp-10:80px;
+  --sp-11:104px; --sp-12:128px;
+
+  /* 圆角 —— 编辑风格，克制的小圆角 */
+  --r-xs:2px; --r-sm:4px; --r-md:8px; --r-lg:12px; --r-full:999px;
+
+  /* 阴影 —— 带环境色，三级 */
+  --sh-1:0 2px 8px rgba(22,35,58,.05);
+  --sh-2:0 8px 28px rgba(22,35,58,.09);
+  --sh-3:0 24px 64px rgba(22,35,58,.16);
+
+  /* 动效 */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:160ms;
+  --dur-base:320ms;
+  --dur-slow:720ms;
+
+  /* 布局 */
+  --container:1280px;
+  --nav-h:80px;
+  --gutter:24px;
+}
