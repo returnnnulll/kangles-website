@@ -61,7 +61,7 @@
     return `
     <section class="hero" id="top">
       <div class="hero-media"><img src="${D.images.desk}" alt="" onerror="this.style.display='none'"></div>
-      <div class="hero-veil"></div><div class="hero-grain"></div>
+      <div class="hero-veil"></div><div class="hero-bg-grid"></div><div class="hero-grain"></div>
       <span class="hero-ghost" aria-hidden="true">Congress</span>
       <div class="container hero-inner">
         <div class="hero-grid">

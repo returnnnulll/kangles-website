@@ -8,16 +8,17 @@
 <title>康歌莱斯 · 学术会议数字化服务专家</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/theme-switcher.css">
 <link rel="stylesheet" href="css/interaction-modes.css">
+<link rel="stylesheet" href="css/proposals.css">
 </head>
 <body>
-<script>try{var t=localStorage.getItem("kangles-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("kangles-theme");if(t)document.documentElement.setAttribute("data-theme",t);var p=localStorage.getItem("kangles-proposal");if(p)document.documentElement.setAttribute("data-proposal",p)}catch(e){}</script>
 
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
@@ -49,6 +50,7 @@
     <div class="panel-tabs" role="tablist">
       <button class="panel-tab active" data-tab="theme" role="tab" aria-selected="true">视觉风格</button>
       <button class="panel-tab" data-tab="mode" role="tab" aria-selected="false">交互方式</button>
+      <button class="panel-tab" data-tab="proposal" role="tab" aria-selected="false">方案对比</button>
     </div>
     <div class="panel-body">
       <div class="panel-pane active" id="themePane">
@@ -58,6 +60,11 @@
       <div class="panel-pane" id="modePane">
         <div class="panel-head"><span class="panel-title">选择交互方式</span><span class="panel-hint">3 modes</span></div>
         <div class="theme-options" id="modeOptions" role="menu"></div>
+      </div>
+      <div class="panel-pane" id="proposalPane">
+        <div class="panel-head"><span class="panel-title">完整风格方案</span><span class="panel-hint">4 proposals</span></div>
+        <div class="theme-options" id="proposalOptions" role="menu"></div>
+        <div class="proposal-detail" id="proposalDetail"></div>
       </div>
     </div>
   </div>
@@ -81,6 +88,7 @@
 <script src="js/icons.js"></script>
 <script src="js/modes.js"></script>
 <script src="js/themes.js"></script>
+<script src="js/proposals.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
