@@ -1,0 +1,96 @@
+/* ============================================================
+   主题切换器 · 按钮本身随主题变形
+   editorial = 印章方块 / tech = 发光胶囊 / minimal = 线描圆 / oriental = 篆刻圆章
+   ============================================================ */
+
+.theme-dock{
+  position:fixed;right:28px;bottom:28px;z-index:1500;
+  display:flex;flex-direction:column;align-items:flex-end;gap:14px;
+  font-family:var(--font-body);
+}
+
+/* 触发按钮：四主题四造型 */
+.theme-trigger{
+  width:56px;height:56px;display:grid;place-items:center;
+  cursor:pointer;position:relative;
+  transition:transform var(--dur-base) var(--ease-out),background var(--dur-base),box-shadow var(--dur-base);
+  box-shadow:var(--sh-2);
+}
+.theme-trigger:hover{transform:translateY(-4px) rotate(-6deg)}
+.theme-trigger svg{width:24px;height:24px;transition:transform var(--dur-base) var(--ease-out)}
+.theme-dock.open .theme-trigger svg{transform:rotate(90deg)}
+.theme-trigger .trail{position:absolute;inset:-6px;border:1px solid var(--accent);border-radius:inherit;opacity:0;transition:opacity var(--dur-base),inset var(--dur-base)}
+.theme-trigger:hover .trail{opacity:.5;inset:-9px}
+
+/* editorial：朱红印章方块 */
+html[data-theme="editorial"] .theme-trigger{background:var(--accent);color:#fff;border-radius:3px}
+html[data-theme="editorial"] .theme-trigger .trail{border-radius:3px}
+
+/* tech：发光胶囊 */
+html[data-theme="tech"] .theme-trigger{background:var(--accent);color:#061021;border-radius:999px;box-shadow:0 0 28px rgba(77,157,255,.5)}
+html[data-theme="tech"] .theme-trigger .trail{border-radius:999px}
+
+/* minimal：线描圆 */
+html[data-theme="minimal"] .theme-trigger{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:50%;box-shadow:none}
+html[data-theme="minimal"] .theme-trigger .trail{border-radius:50%;border-width:1.5px}
+
+/* oriental：篆刻圆章 */
+html[data-theme="oriental"] .theme-trigger{background:var(--accent);color:#fff;border-radius:50%;border:3px double rgba(255,255,255,.45)}
+html[data-theme="oriental"] .theme-trigger .trail{border-radius:50%}
+
+/* 主题面板 */
+.theme-panel{
+  background:var(--paper-card);border:1px solid var(--rule);
+  box-shadow:var(--sh-3);
+  padding:14px;width:288px;
+  transform-origin:bottom right;
+  transform:scale(.86) translateY(12px);opacity:0;visibility:hidden;
+  transition:transform var(--dur-base) var(--ease-out),opacity var(--dur-base),visibility var(--dur-base);
+}
+.theme-dock.open .theme-panel{transform:none;opacity:1;visibility:visible}
+html[data-theme="editorial"] .theme-panel{border-radius:2px}
+html[data-theme="tech"] .theme-panel{border-radius:16px;border-color:var(--rule-strong)}
+html[data-theme="minimal"] .theme-panel{border-radius:0;border-width:1.5px}
+html[data-theme="oriental"] .theme-panel{border-radius:6px}
+
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px 12px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.panel-title{font-family:var(--font-display);font-size:var(--fs-sm);font-weight:700;letter-spacing:var(--ls-title)}
+.panel-hint{font-size:10px;color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase}
+
+.theme-options{display:flex;flex-direction:column;gap:4px}
+.theme-option{
+  display:grid;grid-template-columns:38px 1fr 18px;gap:12px;align-items:center;
+  padding:10px;border:1px solid transparent;cursor:pointer;
+  transition:background var(--dur-fast),border-color var(--dur-fast);
+  text-align:left;width:100%;border-radius:var(--r-sm);
+}
+.theme-option:hover{background:var(--paper-deep)}
+.theme-option.active{border-color:var(--accent);background:var(--accent-soft)}
+
+/* 迷你色卡预览 */
+.theme-swatch{height:38px;width:38px;display:grid;place-items:center;font-family:var(--font-serif-latin);font-size:15px;font-weight:700;position:relative;overflow:hidden}
+.sw-editorial{background:#f6f3ec;color:#b53824;border:1px solid #d8d0c0;font-family:"Playfair Display",serif;font-style:italic}
+.sw-tech{background:#0a1d38;color:#5fe0c0;border:1px solid #2d7fe0;box-shadow:inset 0 0 12px rgba(77,157,255,.4);font-family:monospace}
+.sw-minimal{background:#fff;color:#111;border:1.5px solid #111;font-family:Arial,sans-serif}
+.sw-oriental{background:#f4f1ea;color:#80662f;border:1px solid #c9bda3;font-family:"Songti SC",serif}
+
+.theme-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.theme-name{font-size:var(--fs-sm);font-weight:600;color:var(--ink);line-height:1.3}
+.theme-desc{font-size:10px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-check{color:var(--accent);width:16px;height:16px;opacity:0;transform:scale(.5);transition:all var(--dur-base) var(--ease-out)}
+.theme-option.active .theme-check{opacity:1;transform:none}
+
+/* 移动端：切换器缩小并靠边 */
+@media (max-width:767px){
+  .theme-dock{right:16px;bottom:16px;gap:10px}
+  .theme-trigger{width:48px;height:48px}
+  .theme-trigger svg{width:21px;height:21px}
+  .theme-panel{width:min(280px,calc(100vw - 32px))}
+  .theme-option{padding:9px;grid-template-columns:34px 1fr 16px;gap:10px}
+  .theme-swatch{width:34px;height:34px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .theme-trigger,.theme-trigger svg,.theme-panel,.theme-option,.theme-check,.theme-trigger .trail{transition:none}
+  .theme-trigger:hover{transform:none}
+}

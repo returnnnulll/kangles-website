@@ -1,80 +1,194 @@
 /* ============================================================
-   设计令牌 · Editorial Edition
-   调性：杂志编辑 / 学术年刊
-   展示字 Noto Serif SC + Playfair Display / 正文 Noto Sans SC
-   暖纸底 + 墨蓝主色 + 朱砂红印章强调
+   设计令牌 · 四主题矩阵
+   一套结构，四套皮肤：editorial / tech / minimal / oriental
+   所有组件只消费语义变量，主题切换不触碰 DOM 结构
    ============================================================ */
+
+/* ---------- 共享令牌：字阶 / 间距 / 动效 / 布局 ---------- */
 :root{
-  /* 字体族 —— 展示字为衬线，正文为内敛黑体 */
-  --font-display:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",serif;
-  --font-serif-latin:"Playfair Display",Georgia,serif;
-  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-
-  /* 色彩：暖纸底 / 墨蓝主 / 朱红印章 */
-  --paper:#f6f3ec;          /* 主背景：暖白纸张 */
-  --paper-deep:#eee9dd;     /* 次级纸张 */
-  --paper-card:#fbfaf6;     /* 卡片纸面 */
-  --ink:#16233a;            /* 主文字：墨蓝 */
-  --ink-soft:#3c4a61;       /* 次级文字 */
-  --ink-muted:#5a6678;      /* 弱化文字 */
-  --ink-faint:#a7afbb;      /* 编号/装饰 */
-  --rule:rgba(22,35,58,.14);/* 细规则线 */
-  --rule-strong:rgba(22,35,58,.28);
-  --seal:#b53824;           /* 朱砂红：唯一强调 */
-  --seal-deep:#932b1a;
-  --seal-soft:rgba(200,69,47,.10);
-  --navy:#12203a;           /* 深色区块底 */
-  --navy-deep:#0b1528;
-  --gold:#a98a55;           /* 辅助：古铜金，仅用于分隔装饰 */
-
   /* 字阶 —— 1.25 模数 */
-  --fs-xs:.75rem;    /* 12 */
-  --fs-sm:.8125rem;  /* 13 */
-  --fs-base:.9375rem;/* 15 */
-  --fs-md:1.0625rem; /* 17 */
-  --fs-lg:1.25rem;   /* 20 */
-  --fs-xl:1.5rem;    /* 24 */
-  --fs-2xl:2rem;     /* 32 */
-  --fs-3xl:2.75rem;  /* 44 */
-  --fs-4xl:3.75rem;  /* 60 */
-  --fs-5xl:5.25rem;  /* 84 */
-  --fs-display:clamp(2.8rem,5.4vw,5rem);
+  --fs-xs:.75rem; --fs-sm:.8125rem; --fs-base:.9375rem; --fs-md:1.0625rem;
+  --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem; --fs-3xl:2.75rem;
+  --fs-4xl:3.75rem; --fs-5xl:5.25rem;
 
   /* 行高 */
-  --lh-tight:1.08;
-  --lh-snug:1.35;
-  --lh-normal:1.75;
-  --lh-body:1.85;
-
-  /* 字距 */
-  --ls-display:-.035em;
-  --ls-title:-.02em;
-  --ls-body:.01em;
-  --ls-caps:.18em;
+  --lh-tight:1.08; --lh-snug:1.35; --lh-normal:1.75; --lh-body:1.85;
 
   /* 间距梯度 */
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px;
   --sp-6:32px; --sp-7:40px; --sp-8:48px; --sp-9:64px; --sp-10:80px;
   --sp-11:104px; --sp-12:128px;
 
-  /* 圆角 —— 编辑风格，克制的小圆角 */
-  --r-xs:2px; --r-sm:4px; --r-md:8px; --r-lg:12px; --r-full:999px;
+  /* 动效 */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-fast:160ms; --dur-base:320ms; --dur-slow:720ms;
 
-  /* 阴影 —— 带环境色，三级 */
+  /* 布局 */
+  --container:1280px; --nav-h:80px; --gutter:24px;
+}
+
+/* ============================================================
+   主题 A · editorial 学术年刊（保留原方案）
+   暖纸底 + 墨蓝 + 朱砂印章 · 衬线展示字
+   ============================================================ */
+:root,
+html[data-theme="editorial"]{
+  --font-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --font-serif-latin:"Playfair Display",Georgia,serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ls-display:-.035em; --ls-title:-.02em; --ls-body:.01em; --ls-caps:.18em;
+  --fs-display:clamp(2.8rem,5.4vw,5rem);
+
+  --paper:#f6f3ec; --paper-deep:#eee9dd; --paper-card:#fbfaf6;
+  --ink:#16233a; --ink-soft:#3c4a61; --ink-muted:#5a6678; --ink-faint:#a7afbb;
+  --rule:rgba(22,35,58,.14); --rule-strong:rgba(22,35,58,.28);
+  --accent:#b53824; --accent-deep:#932b1a; --accent-soft:rgba(181,56,36,.10);
+  --accent-on:#ffffff;
+  --dark-bg:#12203a; --dark-bg-deep:#0b1528;
+  --dark-text:#ffffff; --dark-text-dim:rgba(255,255,255,.72);
+  --dark-rule:rgba(255,255,255,.18);
+  --on-dark-accent:#e5735f;
+
+  --r-xs:2px; --r-sm:4px; --r-md:8px; --r-lg:12px; --r-full:999px;
   --sh-1:0 2px 8px rgba(22,35,58,.05);
   --sh-2:0 8px 28px rgba(22,35,58,.09);
   --sh-3:0 24px 64px rgba(22,35,58,.16);
 
-  /* 动效 */
-  --ease-out:cubic-bezier(.16,1,.3,1);
-  --ease-in-out:cubic-bezier(.65,0,.35,1);
-  --dur-fast:160ms;
-  --dur-base:320ms;
-  --dur-slow:720ms;
+  --hero-veil:linear-gradient(90deg,var(--dark-bg-deep) 0%,rgba(11,21,40,.96) 30%,rgba(11,21,40,.55) 62%,rgba(11,21,40,.25) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(11,21,40,.92),rgba(11,21,40,.7) 55%,rgba(11,21,40,.88));
+  --hero-img-filter:saturate(.75) contrast(1.05);
+  --atmo-opacity:.035; --atmo-blend:multiply;
+  --header-scrolled-bg:rgba(246,243,236,.94);
+  --page-hero-glow:radial-gradient(circle at 85% 30%,rgba(181,56,36,.16),transparent 45%);
+  --logo-filter:brightness(0) invert(1);
+}
 
-  /* 布局 */
-  --container:1280px;
-  --nav-h:80px;
-  --gutter:24px;
+/* ============================================================
+   主题 B · tech 科技深蓝（工业实用 / SaaS）
+   深空底 + 电光蓝 + 青柠 · 无衬线 · 几何发光
+   ============================================================ */
+html[data-theme="tech"]{
+  --font-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-serif-latin:"Space Grotesk",ui-monospace,monospace;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ls-display:-.045em; --ls-title:-.03em; --ls-body:.005em; --ls-caps:.14em;
+  --fs-display:clamp(2.8rem,5.6vw,5.2rem);
+
+  --paper:#0b1220; --paper-deep:#0f1a2d; --paper-card:#131f35;
+  --ink:#e8eef8; --ink-soft:#b8c6dc; --ink-muted:#8798b3; --ink-faint:#546782;
+  --rule:rgba(140,170,220,.16); --rule-strong:rgba(140,170,220,.32);
+  --accent:#4d9dff; --accent-deep:#2d7fe0; --accent-soft:rgba(77,157,255,.14);
+  --accent-on:#ffffff;
+  --dark-bg:#0a1d38; --dark-bg-deep:#060f1f;
+  --dark-text:#ffffff; --dark-text-dim:rgba(220,235,255,.74);
+  --dark-rule:rgba(120,180,255,.24);
+  --on-dark-accent:#5fe0c0;
+
+  --r-xs:2px; --r-sm:6px; --r-md:10px; --r-lg:14px; --r-full:999px;
+  --sh-1:0 2px 12px rgba(0,0,0,.3);
+  --sh-2:0 10px 32px rgba(0,0,0,.42);
+  --sh-3:0 24px 70px rgba(0,0,0,.55);
+
+  --hero-veil:linear-gradient(90deg,#060f1f 0%,rgba(6,15,31,.95) 30%,rgba(6,15,31,.6) 62%,rgba(6,15,31,.3) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(6,15,31,.94),rgba(6,15,31,.72) 55%,rgba(6,15,31,.9));
+  --hero-img-filter:saturate(1.15) contrast(1.1) hue-rotate(-8deg);
+  --atmo-opacity:.05; --atmo-blend:screen;
+  --header-scrolled-bg:rgba(11,18,32,.92);
+  --page-hero-glow:radial-gradient(circle at 85% 30%,rgba(77,157,255,.2),transparent 45%);
+  --logo-filter:brightness(0) invert(1);
+}
+
+/* ============================================================
+   主题 C · minimal 极简留白（极致极简）
+   纯白底 + 近黑 + 单一蓝 · 无衬线大字 · 精确间距
+   ============================================================ */
+html[data-theme="minimal"]{
+  --font-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-serif-latin:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ls-display:-.05em; --ls-title:-.035em; --ls-body:0; --ls-caps:.2em;
+  --fs-display:clamp(3rem,6vw,5.6rem);
+
+  --paper:#ffffff; --paper-deep:#f5f5f4; --paper-card:#ffffff;
+  --ink:#111111; --ink-soft:#3f3f3e; --ink-muted:#6e6e6b; --ink-faint:#a8a8a5;
+  --rule:rgba(17,17,17,.1); --rule-strong:rgba(17,17,17,.22);
+  --accent:#2563eb; --accent-deep:#1d4ed8; --accent-soft:rgba(37,99,235,.08);
+  --accent-on:#ffffff;
+  --dark-bg:#111111; --dark-bg-deep:#050505;
+  --dark-text:#ffffff; --dark-text-dim:rgba(255,255,255,.72);
+  --dark-rule:rgba(255,255,255,.2);
+  --on-dark-accent:#7aa2ff;
+
+  --r-xs:0px; --r-sm:0px; --r-md:0px; --r-lg:0px; --r-full:0px;
+  --sh-1:0 1px 3px rgba(0,0,0,.04);
+  --sh-2:0 4px 16px rgba(0,0,0,.06);
+  --sh-3:0 12px 40px rgba(0,0,0,.1);
+
+  --hero-veil:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.95) 32%,rgba(5,5,5,.62) 64%,rgba(5,5,5,.32) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(5,5,5,.94),rgba(5,5,5,.7) 55%,rgba(5,5,5,.9));
+  --hero-img-filter:grayscale(1) contrast(1.15);
+  --atmo-opacity:0; --atmo-blend:normal;
+  --header-scrolled-bg:rgba(255,255,255,.94);
+  --page-hero-glow:none;
+  --logo-filter:brightness(0) invert(1);
+}
+
+/* ============================================================
+   主题 D · oriental 墨韵东方（轻奢雅致）
+   宣纸底 + 墨黑 + 金铜 · 宋体衬线 · 留白雅致
+   ============================================================ */
+html[data-theme="oriental"]{
+  --font-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --font-serif-latin:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ls-display:.01em; --ls-title:0; --ls-body:.02em; --ls-caps:.24em;
+  --fs-display:clamp(2.8rem,5.2vw,4.8rem);
+
+  --paper:#f4f1ea; --paper-deep:#eae5da; --paper-card:#faf8f3;
+  --ink:#1c1a17; --ink-soft:#443f38; --ink-muted:#6d665c; --ink-faint:#a9a197;
+  --rule:rgba(28,26,23,.12); --rule-strong:rgba(28,26,23,.26);
+  --accent:#80662f; --accent-deep:#654d20; --accent-soft:rgba(128,102,47,.12);
+  --accent-on:#ffffff;
+  --dark-bg:#1c1a17; --dark-bg-deep:#0f0e0c;
+  --dark-text:#f7f4ec; --dark-text-dim:rgba(247,244,236,.72);
+  --dark-rule:rgba(212,186,124,.28);
+  --on-dark-accent:#d4b57c;
+
+  --r-xs:2px; --r-sm:4px; --r-md:6px; --r-lg:10px; --r-full:999px;
+  --sh-1:0 2px 10px rgba(28,26,23,.05);
+  --sh-2:0 10px 30px rgba(28,26,23,.09);
+  --sh-3:0 24px 60px rgba(28,26,23,.16);
+
+  --hero-veil:linear-gradient(90deg,#0f0e0c 0%,rgba(15,14,12,.94) 30%,rgba(15,14,12,.58) 62%,rgba(15,14,12,.28) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(15,14,12,.92),rgba(15,14,12,.7) 55%,rgba(15,14,12,.88));
+  --hero-img-filter:sepia(.25) saturate(.7) contrast(1.05);
+  --atmo-opacity:.045; --atmo-blend:multiply;
+  --header-scrolled-bg:rgba(244,241,234,.94);
+  --page-hero-glow:radial-gradient(circle at 85% 30%,rgba(212,181,124,.14),transparent 45%);
+  --logo-filter:brightness(0) invert(1);
+}
+
+/* ============================================================
+   主题切换过渡 —— 只过渡颜色相关属性，不碰布局
+   ============================================================ */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after{
+  transition:background-color .45s var(--ease-out),
+             color .45s var(--ease-out),
+             border-color .45s var(--ease-out),
+             box-shadow .45s var(--ease-out) !important;
+}
+@media (prefers-reduced-motion:reduce){
+  html.theme-transition,html.theme-transition *,html.theme-transition *::before,html.theme-transition *::after{transition:none!important}
 }
