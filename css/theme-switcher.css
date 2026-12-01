@@ -179,3 +179,8 @@ html[data-mode="explore"] .theme-trigger .explore-glyph{display:block}
   .theme-dock:has(.panel-pane#proposalPane.active) .theme-panel{width:min(320px,calc(100vw - 32px))}
   .pd-cols{gap:8px}
 }
+
+/* 发牌新方案的色卡 */
+.pg-invitation{background:#ffffff;color:#d97706;border:2px solid #1f2b4d;font-size:18px}
+.pg-motif{background:#141414;color:#b91c2c;border:2px solid #b91c2c;font-size:20px}
+.pg-statement{background:#f2f0ec;color:#6e1423;border:1px solid #6e1423;font-family:"Hanken Grotesk",sans-serif;font-weight:500}

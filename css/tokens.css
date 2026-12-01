@@ -253,6 +253,117 @@ html[data-theme="archive"]{
   --logo-filter:brightness(0) invert(1);
 }
 
+
+
+/* ============================================================
+   主题 G · invitation 邀请函（方向：page-is-the-object）
+   Zilla Slab · 海军蓝白 + 橘色标签 · 会议邀请卡
+   ============================================================ */
+html[data-theme="invitation"]{
+  --font-display:"Zilla Slab","Noto Serif SC",serif;
+  --font-serif-latin:"Zilla Slab",Georgia,serif;
+  --font-body:"Zilla Slab","Noto Sans SC",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+
+  --ls-display:-.025em; --ls-title:-.015em; --ls-body:0; --ls-caps:.1em;
+  --fs-display:clamp(2.8rem,5.6vw,5rem);
+
+  --paper:#ffffff; --paper-deep:#f4f4f2; --paper-card:#ffffff;
+  --ink:#1f2b4d; --ink-soft:#3c4866; --ink-muted:#646c82; --ink-faint:#a2a9b8;
+  --rule:rgba(31,43,77,.14); --rule-strong:rgba(31,43,77,.28);
+  --accent:#d97706; --accent-deep:#b45309; --accent-soft:rgba(217,119,6,.12);
+  --accent-on:#ffffff;
+  --dark-bg:#05070a; --dark-bg-deep:#000000;
+  --dark-text:#ffffff; --dark-text-dim:rgba(255,255,255,.72);
+  --dark-rule:rgba(255,255,255,.2);
+  --on-dark-accent:#f7941d;
+
+  --r-xs:0px; --r-sm:2px; --r-md:4px; --r-lg:6px; --r-full:0px;
+  --sh-1:0 2px 8px rgba(0,0,0,.06);
+  --sh-2:0 12px 40px rgba(0,0,0,.16);
+  --sh-3:0 30px 80px rgba(0,0,0,.24);
+
+  --hero-veil:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 28%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.3) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.7) 55%,rgba(0,0,0,.88));
+  --hero-img-filter:grayscale(.3) brightness(.7);
+  --atmo-opacity:.03; --atmo-blend:multiply;
+  --header-scrolled-bg:rgba(255,255,255,.95);
+  --page-hero-glow:none;
+  --logo-filter:brightness(0) invert(1);
+}
+
+/* ============================================================
+   主题 H · motif 母题（方向：one-motif）
+   Jost · 黑与深红 · K 字母几何母题
+   ============================================================ */
+html[data-theme="motif"]{
+  --font-display:"Jost","Noto Sans SC",sans-serif;
+  --font-serif-latin:"Jost",Arial,sans-serif;
+  --font-body:"Jost","Noto Sans SC",sans-serif;
+  --font-mono:"Jost","Noto Sans SC",sans-serif;
+
+  --ls-display:-.03em; --ls-title:-.02em; --ls-body:0; --ls-caps:.12em;
+  --fs-display:clamp(2.8rem,6vw,5.4rem);
+
+  --paper:#f7f5f2; --paper-deep:#ebe7e1; --paper-card:#ffffff;
+  --ink:#141414; --ink-soft:#33302d; --ink-muted:#5f5a55; --ink-faint:#9c958e;
+  --rule:rgba(20,20,20,.14); --rule-strong:rgba(20,20,20,.3);
+  --accent:#b91c2c; --accent-deep:#8f1420; --accent-soft:rgba(185,28,44,.1);
+  --accent-on:#ffffff;
+  --dark-bg:#141414; --dark-bg-deep:#0a0a0a;
+  --dark-text:#f7f5f2; --dark-text-dim:rgba(247,245,242,.74);
+  --dark-rule:rgba(247,245,242,.22);
+  --on-dark-accent:#ef4a58;
+
+  --r-xs:0px; --r-sm:0px; --r-md:0px; --r-lg:0px; --r-full:999px;
+  --sh-1:0 2px 0 rgba(20,20,20,.12);
+  --sh-2:0 8px 0 rgba(20,20,20,.14);
+  --sh-3:0 16px 0 rgba(20,20,20,.16);
+
+  --hero-veil:linear-gradient(90deg,#0a0a0a 0%,rgba(10,10,10,.94) 30%,rgba(10,10,10,.6) 62%,rgba(10,10,10,.3) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(10,10,10,.93),rgba(10,10,10,.7) 55%,rgba(10,10,10,.9));
+  --hero-img-filter:grayscale(1) contrast(1.2);
+  --atmo-opacity:.04; --atmo-blend:multiply;
+  --header-scrolled-bg:rgba(247,245,242,.95);
+  --page-hero-glow:radial-gradient(circle at 82% 28%,rgba(185,28,44,.16),transparent 45%);
+  --logo-filter:none;
+}
+
+/* ============================================================
+   主题 I · statement 文字宣言（方向：type-only-statement）
+   Hanken Grotesk · 牛血红与灰 · 纯文字排版
+   ============================================================ */
+html[data-theme="statement"]{
+  --font-display:"Hanken Grotesk","Noto Sans SC",sans-serif;
+  --font-serif-latin:"Hanken Grotesk",Arial,sans-serif;
+  --font-body:"Hanken Grotesk","Noto Sans SC",sans-serif;
+  --font-mono:"Hanken Grotesk","Noto Sans SC",sans-serif;
+
+  --ls-display:-.05em; --ls-title:-.035em; --ls-body:-.005em; --ls-caps:.1em;
+  --fs-display:clamp(3rem,7vw,6.4rem);
+
+  --paper:#f2f0ec; --paper-deep:#e6e3dd; --paper-card:#faf9f6;
+  --ink:#2b1a1c; --ink-soft:#4a3436; --ink-muted:#6e585a; --ink-faint:#a89394;
+  --rule:rgba(43,26,28,.14); --rule-strong:rgba(43,26,28,.3);
+  --accent:#6e1423; --accent-deep:#520e1a; --accent-soft:rgba(110,20,35,.1);
+  --accent-on:#ffffff;
+  --dark-bg:#2b1a1c; --dark-bg-deep:#150c0d;
+  --dark-text:#f2f0ec; --dark-text-dim:rgba(242,240,236,.74);
+  --dark-rule:rgba(242,240,236,.2);
+  --on-dark-accent:#d99199;
+
+  --r-xs:0px; --r-sm:0px; --r-md:0px; --r-lg:0px; --r-full:0px;
+  --sh-1:none; --sh-2:none; --sh-3:none;
+
+  --hero-veil:linear-gradient(90deg,#150c0d 0%,rgba(21,12,13,.96) 30%,rgba(21,12,13,.75) 68%,rgba(21,12,13,.45) 100%);
+  --hero-veil-mobile:linear-gradient(180deg,rgba(21,12,13,.95),rgba(21,12,13,.78) 55%,rgba(21,12,13,.92));
+  --hero-img-filter:grayscale(1) brightness(.55);
+  --atmo-opacity:0; --atmo-blend:normal;
+  --header-scrolled-bg:rgba(242,240,236,.96);
+  --page-hero-glow:none;
+  --logo-filter:brightness(0) invert(1);
+}
+
 /* ============================================================
    主题切换过渡 —— 只过渡颜色相关属性，不碰布局
    ============================================================ */

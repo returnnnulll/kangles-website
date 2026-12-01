@@ -106,6 +106,113 @@ html[data-proposal="atlas"] .btn{font-family:var(--font-mono)}
   html[data-proposal="archive"] .hero-aside{display:none}
   html[data-proposal="atlas"] .hero-bg-grid{background-size:40px 40px}
 }
+
+
+/* ============================================================
+   方案⑤ · invitation 邀请函（page-is-the-object）
+   签名：暗 room 上的白色邀请卡 + 橘色标签 + 票根统计 + 书脊索引
+   ============================================================ */
+html[data-proposal="invitation"] .hero-media{inset:0;opacity:.55}
+html[data-proposal="invitation"] .hero-inner{display:flex;justify-content:center}
+html[data-proposal="invitation"] .hero-copy{
+  background:var(--paper-card);color:var(--ink);
+  padding:56px 60px;max-width:760px;width:100%;
+  box-shadow:var(--sh-3);position:relative;
+  border-top:8px solid var(--accent);
+}
+html[data-proposal="invitation"] .hero-copy::before{
+  content:"INVITATION";position:absolute;top:20px;right:24px;
+  font-family:var(--font-serif-latin);font-size:10px;letter-spacing:.24em;color:var(--accent);font-weight:600;
+}
+html[data-proposal="invitation"] .hero-kicker{color:var(--ink-muted)}
+html[data-proposal="invitation"] .hero-kicker .num{color:var(--accent)}
+html[data-proposal="invitation"] .hero-kicker .bar{background:var(--accent)}
+html[data-proposal="invitation"] .hero-title{color:var(--ink);font-weight:600}
+html[data-proposal="invitation"] .hero-title em{color:var(--accent)}
+html[data-proposal="invitation"] .hero-title em::after{background:var(--accent)}
+html[data-proposal="invitation"] .hero-desc{color:var(--ink-soft)}
+html[data-proposal="invitation"] .hero-primary{background:var(--accent);color:var(--accent-on)}
+html[data-proposal="invitation"] .hero-secondary{color:var(--ink);border-bottom-color:var(--rule-strong)}
+html[data-proposal="invitation"] .hero-foot{color:var(--ink-muted);margin-top:36px}
+html[data-proposal="invitation"] .hero-foot .line{background:var(--rule-strong)}
+/* 统计区做成票根 */
+html[data-proposal="invitation"] .hero-aside{
+  background:var(--paper-card);color:var(--ink);border:2px dashed var(--accent);
+  padding:20px 24px;
+}
+html[data-proposal="invitation"] .hero-stat{border-bottom:1px dashed var(--rule-strong)}
+html[data-proposal="invitation"] .hero-stat-num{color:var(--accent)}
+html[data-proposal="invitation"] .hero-stat-label{color:var(--ink-muted)}
+html[data-proposal="invitation"] .section-head .col-no .num{background:var(--accent);color:var(--accent-on);padding:3px 10px;width:max-content}
+/* 服务行像菜单条目 */
+html[data-proposal="invitation"] .service-row:hover{background:var(--accent-soft)}
+html[data-proposal="invitation"] .case-item{border:6px solid var(--paper-card)}
+html[data-proposal="invitation"] .cta{background:var(--dark-bg);border-top:8px solid var(--accent)}
+
+/* ============================================================
+   方案⑥ · motif 母题（one-motif）
+   签名：K 形切角几何从巨型 → 图片遮罩 → 按钮 → 列表点贯穿
+   ============================================================ */
+html[data-proposal="motif"] .hero::after{
+  content:"";position:absolute;z-index:2;pointer-events:none;
+  right:-8%;top:8%;width:56vw;height:56vw;max-width:760px;max-height:760px;
+  background:var(--accent);opacity:.24;
+  clip-path:polygon(0 0,100% 0,100% 62%,62% 100%,0 100%);
+}
+html[data-proposal="motif"] .hero-title{text-transform:none;letter-spacing:-.04em}
+html[data-proposal="motif"] .hero-title em{-webkit-text-stroke:0;color:var(--on-dark-accent)}
+html[data-proposal="motif"] .hero-primary{clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+html[data-proposal="motif"] .hero-stat-num{color:var(--on-dark-accent)}
+html[data-proposal="motif"] .chapter-no::after{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);margin-left:10px;clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
+html[data-proposal="motif"] .section-head .col-no .num{position:relative;padding-left:0}
+html[data-proposal="motif"] .section-head .col-no .num::before{content:"";position:absolute;left:-16px;top:6px;width:8px;height:8px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
+html[data-proposal="motif"] .service-row:hover{background:var(--accent);color:var(--accent-on);padding-left:36px}
+html[data-proposal="motif"] .service-row:hover *{color:var(--accent-on)}
+html[data-proposal="motif"] .service-tags span{border-radius:0;clip-path:polygon(0 0,100% 0,100% 72%,92% 100%,0 100%)}
+html[data-proposal="motif"] .case-item{clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%)}
+html[data-proposal="motif"] .event-cell li::before{content:"";width:8px;height:8px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%);border-radius:0;flex-shrink:0}
+
+/* ============================================================
+   方案⑦ · statement 文字宣言（type-only-statement）
+   签名：无图首屏 + 巨型文字列表 + 窄栏右移正文 + 双大数字
+   ============================================================ */
+html[data-proposal="statement"] .hero-media,
+html[data-proposal="statement"] .hero-veil,
+html[data-proposal="statement"] .hero-grain,
+html[data-proposal="statement"] .hero-ghost{display:none}
+html[data-proposal="statement"] .hero{background:var(--dark-bg)}
+html[data-proposal="statement"] .hero-inner{padding-top:calc(var(--nav-h) + 70px)}
+html[data-proposal="statement"] .hero-title{
+  font-size:clamp(2.8rem,5.4vw,5.6rem);line-height:.9;letter-spacing:-.055em;
+  font-weight:500;max-width:none;
+}
+html[data-proposal="statement"] .hero-title em{color:var(--on-dark-accent);font-style:normal}
+html[data-proposal="statement"] .hero-title em::after{display:none}
+html[data-proposal="statement"] .hero-desc{font-size:var(--fs-md);color:var(--dark-text-dim);max-width:40ch;margin-left:auto;margin-top:80px}
+html[data-proposal="statement"] .hero-actions{margin-top:20px;justify-content:flex-end}
+html[data-proposal="statement"] .hero-aside{display:none}
+html[data-proposal="statement"] .hero-kicker{display:none}
+html[data-proposal="statement"] .chapter-no{font-family:var(--font-display);font-style:normal;letter-spacing:-.03em}
+html[data-proposal="statement"] .section-head .col-no .num{font-family:var(--font-display);font-style:normal;font-weight:500}
+html[data-proposal="statement"] .section-desc{margin-left:auto;max-width:34ch}
+html[data-proposal="statement"] .service-row{grid-template-columns:80px 1fr;padding-block:24px}
+html[data-proposal="statement"] .service-num{font-family:var(--font-display);font-style:normal;font-weight:500;font-size:var(--fs-2xl)}
+html[data-proposal="statement"] .service-body h3{font-size:var(--fs-2xl);font-weight:500}
+html[data-proposal="statement"] .service-body p{font-size:var(--fs-base)}
+html[data-proposal="statement"] .service-tags{display:none}
+html[data-proposal="statement"] .case-item img{filter:grayscale(1)}
+html[data-proposal="statement"] .cta{background:var(--accent)}
+html[data-proposal="statement"] .cta-kicker{display:none}
+
+@media (max-width:767px){
+  html[data-proposal="invitation"] .hero-copy{padding:32px 26px}
+  html[data-proposal="invitation"] .hero-aside{margin-top:20px}
+  html[data-proposal="motif"] .hero::after{width:80vw;height:80vw;right:-20%}
+  html[data-proposal="statement"] .hero-desc{margin-left:0;margin-top:40px}
+  html[data-proposal="statement"] .hero-actions{justify-content:flex-start}
+  html[data-proposal="statement"] .section-desc{margin-left:0}
+}
+
 @media (prefers-reduced-motion:reduce){
   html[data-proposal="venue"] .hero-primary:hover{transform:none}
 }
