@@ -95,6 +95,35 @@
       weaknesses:['节点多时在小屏需紧凑布局','不适合长文本阅读']
     },
     {
+      id:'editorial-calendar', name:'学术年刊 · 会议日历', en:'Calendar', family:'会议门户',
+      theme:'editorial', mode:'calendar', sign:'editorial',
+      tag:'资讯变成日历，按日期定位学术会议',
+      tags:['会议日历','衬线','暖纸'],
+      idea:'原站会议通知的日期+地点 → 可浏览的会议日历',
+      best:'会议信息门户、按时间找会',
+      strengths:['直接还原原站最核心的"日期+地点"内容','日历是找会议最自然的入口','真实文章链接可点击'],
+      weaknesses:['依赖文章标题里的日期格式','无日期的通知不会出现在日历']
+    },
+    {
+      id:'editorial-broadcast', name:'学术年刊 · 直播台', en:'Broadcast', family:'会议门户',
+      theme:'editorial', mode:'broadcast', sign:'editorial',
+      tag:'系统变成频道，像切换直播节目',
+      tags:['直播频道','衬线','暖纸'],
+      best:'突出直播能力、在线服务',
+      strengths:['直播是原站明确提供的服务，交互与业务一致','频道切换Instant反馈，参与感强','深色屏幕+暖纸列表对比清晰'],
+      weaknesses:['频道内容是系统模块，非真实直播流','需明确标注为演示，避免误解']
+    },
+    {
+      id:'editorial-index', name:'学术年刊 · 索引', en:'Index', family:'会议门户',
+      theme:'editorial', mode:'index', sign:'editorial',
+      tag:'像图书馆检索系统，搜索会议微站',
+      tags:['检索索引','衬线','暖纸'],
+      idea:'原站 117 个会议微站 → 图书馆式检索索引',
+      best:'海量会议存档、快速查找',
+      strengths:['还原原站 117 个微站的规模感','搜索+年份筛选，实用性强','真实链接直达会议微站'],
+      weaknesses:['首屏是工具界面，品牌形象表达弱','索引内容需持续维护']
+    },
+    {
       id:'venue', name:'会议现场', en:'Venue', family:'其他方向',
       theme:'venue', mode:'focus', sign:'venue',
       tag:'近黑+安全橙+粗黑大字，高能现场感',
@@ -199,6 +228,8 @@
     root.setAttribute('data-mode',p.mode);
     root.setAttribute('data-sign',p.sign);
     render();
+    // 通知模式注入器：页面首次渲染完成后注入当前方案的专属 UI
+    requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent('viewrender')));
     trigger.addEventListener('click',()=>dock.classList.contains('open')?close():open());
     document.addEventListener('click',e=>{if(dock.classList.contains('open')&&!dock.contains(e.target))close()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});

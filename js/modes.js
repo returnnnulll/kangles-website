@@ -192,6 +192,116 @@
     select(0);
   }
 
+  /* ---------- calendar：会议日历 ---------- */
+  function injectCalendar(){
+    const newsSec=document.getElementById('news');
+    if(!newsSec||document.getElementById('confCalendar'))return;
+    const container=newsSec.querySelector('.container');if(!container)return;
+    // 从真实文章标题解析日期
+    const events=D.articles.slice(0,40).map(a=>{
+      const m=a.title.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})(?:[—\-至~](\d{1,2}))?日/);
+      if(!m)return null;
+      return {day:Number(m[3]),month:Number(m[2]),title:a.title.replace(/^\d{4}-\d{2}-\d{2}\s*\/\s*/,''),url:a.url};
+    }).filter(Boolean);
+    const box=document.createElement('div');
+    box.className='conf-calendar';box.id='confCalendar';
+    box.innerHTML=`<div class="cal-head"><h3>近期学术会议</h3>
+        <div class="cal-nav"><button id="calPrev" aria-label="上个月">←</button><button id="calNext" aria-label="下个月">→</button></div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend"><span>有会议安排的日期</span><span>共 ${events.length} 场会议</span></div>`;
+    container.appendChild(box);
+    let month=9; // 原站最新会议在9月
+    function renderCal(){
+      const first=new Date(2026,month-1,1).getDay();
+      const days=new Date(2026,month,0).getDate();
+      let html=['日','一','二','三','四','五','六'].map(d=>`<div class="cal-dow">${d}</div>`).join('');
+      for(let i=0;i<first;i++)html+='<div class="cal-cell"></div>';
+      for(let d=1;d<=days;d++){
+        const evs=events.filter(e=>e.month===month&&e.day===d);
+        html+=`<div class="cal-cell ${evs.length?'has-event':''}">
+          <div class="cd-num">${d}</div>
+          ${evs.slice(0,2).map(e=>`<a class="cal-event" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">${esc(e.title)}</a>`).join('')}
+        </div>`;
+      }
+      document.getElementById('calGrid').innerHTML=html;
+    }
+    document.getElementById('calPrev').addEventListener('click',()=>{month=month<=1?12:month-1;renderCal()});
+    document.getElementById('calNext').addEventListener('click',()=>{month=month>=12?1:month+1;renderCal()});
+    renderCal();
+  }
+
+  /* ---------- broadcast：直播节目单 ---------- */
+  function injectBroadcast(){
+    const platform=document.getElementById('platform');
+    if(!platform||document.getElementById('broadcastPanel'))return;
+    const container=platform.querySelector('.container');if(!container)return;
+    const channels=D.services.slice(0,8);
+    const box=document.createElement('div');
+    box.className='broadcast';box.id='broadcastPanel';
+    box.innerHTML=`<div class="bc-screen" id="bcScreen"></div>
+      <div class="bc-list">
+        ${channels.map((s,i)=>`<div class="bc-channel ${i===0?'active':''}" data-i="${i}">
+          <span class="bc-num">CH ${String(i+1).padStart(2,'0')}</span>
+          <div><h4>${esc(s.name)}</h4><p>${esc(s.en)}</p></div>
+        </div>`).join('')}
+      </div>`;
+    container.appendChild(box);
+    function select(i){
+      const s=channels[i];if(!s)return;
+      document.querySelectorAll('.bc-channel').forEach((n,j)=>n.classList.toggle('active',i===j));
+      document.getElementById('bcScreen').innerHTML=`<span class="bc-live">LIVE CHANNEL ${String(i+1).padStart(2,'0')}</span>
+        <div class="bc-icon">${icon(s.icon,64)}</div>
+        <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>`;
+    }
+    document.querySelectorAll('.bc-channel').forEach(n=>n.addEventListener('click',()=>select(Number(n.dataset.i))));
+    select(0);
+  }
+
+  /* ---------- index：学术索引 ---------- */
+  function injectIndex(){
+    const appEl=document.getElementById('app');
+    if(!appEl||document.getElementById('acadIndex'))return;
+    // 首页有 platform 区块，内页用第一个 section
+    const target=document.getElementById('platform')||appEl.querySelector('section');
+    if(!target)return;
+    const container=target.querySelector('.container');if(!container)return;
+    const items=D.cases.slice(0,60);
+    const box=document.createElement('div');
+    box.className='acad-index';box.id='acadIndex';
+    box.innerHTML=`<div class="idx-search"><input type="search" id="idxInput" placeholder="搜索会议名称或年份，如 2025 骨科" aria-label="搜索会议"><button id="idxBtn">检索</button></div>
+      <div class="idx-groups">
+        <div class="idx-letters" id="idxLetters">
+          ${['全部','2025','2024','2023','2022'].map((y,i)=>`<button data-y="${y}" class="${i===0?'active':''}">${y}</button>`).join('')}
+        </div>
+        <div class="idx-results"><h4 id="idxTitle">会议微站索引 · ${items.length} 条</h4><div id="idxRows"></div></div>
+      </div>`;
+    container.appendChild(box);
+    function renderRows(list){
+      document.getElementById('idxRows').innerHTML=list.slice(0,30).map((c,i)=>`<div class="idx-row">
+        <span class="ir-no">${String(i+1).padStart(3,'0')}</span>
+        <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>
+        <span class="ir-tag">${esc(c.host.replace('.tiemeeting.com',''))}</span>
+      </div>`).join('');
+    }
+    renderRows(items);
+    document.querySelectorAll('#idxLetters button').forEach(b=>b.addEventListener('click',()=>{
+      document.querySelectorAll('#idxLetters button').forEach(x=>x.classList.toggle('active',x===b));
+      const y=b.dataset.y;
+      const list=y==='全部'?items:items.filter(c=>c.name.includes(y)||c.host.includes(y));
+      document.getElementById('idxTitle').textContent=`会议微站索引 · ${list.length} 条`;
+      renderRows(list);
+    }));
+    document.getElementById('idxBtn').addEventListener('click',doSearch);
+    document.getElementById('idxInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+    function doSearch(){
+      const q=document.getElementById('idxInput').value.trim().toLowerCase();
+      const list=q?items.filter(c=>c.name.toLowerCase().includes(q)||c.host.includes(q)):items;
+      document.getElementById('idxTitle').textContent=`检索结果 · ${list.length} 条`;
+      renderRows(list);
+    }
+  }
+
   /* ---------- 清理旧的模式专属 UI ---------- */
   function cleanModeUI(){
     const rail=document.getElementById('focusRail');if(rail)rail.remove();
@@ -204,6 +314,9 @@
     const ag=document.getElementById('agendaDeck');if(ag)ag.remove();
     const pg=document.getElementById('posterGallery');if(pg)pg.remove();
     const am=document.getElementById('atlasMap');if(am)am.remove();
+    const cal=document.getElementById('confCalendar');if(cal)cal.remove();
+    const bc=document.getElementById('broadcastPanel');if(bc)bc.remove();
+    const idx=document.getElementById('acadIndex');if(idx)idx.remove();
   }
 
   /* ---------- 统一注入 ---------- */
@@ -217,6 +330,9 @@
     if(mode==='agenda')injectAgenda();
     if(mode==='poster')injectPoster();
     if(mode==='atlas')injectAtlas();
+    if(mode==='calendar')injectCalendar();
+    if(mode==='broadcast')injectBroadcast();
+    if(mode==='index')injectIndex();
   }
 
   /* ---------- focus 滚动状态 ---------- */

@@ -343,3 +343,95 @@ html[data-mode="poster"] #cases .case-mosaic ~ div[style*="text-align:center"]{d
 @media (max-width:640px){
   .atlas-floor{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
 }
+
+/* ============================================================
+   模式 I · calendar 会议日历
+   资讯变成按日期排列的会议日历，源于原站"日期+地点"内容
+   ============================================================ */
+.conf-calendar{display:none}
+html[data-mode="calendar"] #news .news-list{display:none}
+html[data-mode="calendar"] #news .conf-calendar{display:block}
+.conf-calendar{border:1px solid var(--rule-strong);background:var(--paper-card)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--rule-strong)}
+.cal-head h3{font-family:var(--font-display);font-size:var(--fs-lg)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{padding:8px 14px;border:1px solid var(--rule-strong);cursor:pointer;color:var(--ink);font-size:var(--fs-sm)}
+.cal-nav button:hover{background:var(--accent);color:var(--accent-on);border-color:var(--accent)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-dow{padding:10px;text-align:center;font-size:var(--fs-xs);color:var(--ink-muted);border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.cal-cell{min-height:96px;padding:8px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);position:relative}
+.cal-cell:nth-child(7n){border-right:none}
+.cal-cell .cd-num{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--ink-faint)}
+.cal-cell.has-event{background:var(--accent-soft)}
+.cal-cell.has-event .cd-num{color:var(--accent);font-weight:600}
+.cal-event{display:block;margin-top:5px;padding:4px 6px;background:var(--paper-card);border-left:2px solid var(--accent);font-size:10px;line-height:1.3;color:var(--ink-soft);text-decoration:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cal-event:hover{background:var(--accent);color:var(--accent-on)}
+.cal-legend{padding:12px 20px;font-size:var(--fs-xs);color:var(--ink-muted);display:flex;gap:16px;flex-wrap:wrap}
+.cal-legend span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:6px}
+
+/* ============================================================
+   模式 J · broadcast 直播节目单
+   系统+直播变成频道/节目单，源于原站 13 个直播入口
+   ============================================================ */
+.broadcast{display:none}
+html[data-mode="broadcast"] #platform .service-list{display:none}
+html[data-mode="broadcast"] #platform .broadcast{display:grid}
+.broadcast{grid-template-columns:1fr 1fr;border:1px solid var(--rule-strong);background:var(--paper-card)}
+.bc-screen{background:var(--dark-bg-deep);min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;color:var(--dark-text);position:relative}
+.bc-screen .bc-live{position:absolute;top:20px;left:20px;display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--on-dark-accent)}
+.bc-screen .bc-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-dark-accent);animation:bcPulse 1.6s infinite}
+@keyframes bcPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.bc-screen .bc-icon{color:var(--on-dark-accent);margin-bottom:20px}
+.bc-screen .bc-icon svg{width:64px;height:64px}
+.bc-screen h3{font-family:var(--font-display);font-size:var(--fs-2xl);color:var(--dark-text);text-align:center;margin-bottom:10px}
+.bc-screen p{color:var(--dark-text-dim);font-size:var(--fs-sm);text-align:center;max-width:38ch;line-height:1.7}
+.bc-list{border-left:1px solid var(--rule-strong);max-height:560px;overflow:auto}
+.bc-channel{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 20px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background var(--dur-fast)}
+.bc-channel:hover,.bc-channel.active{background:var(--accent-soft)}
+.bc-channel.active{border-left:3px solid var(--accent)}
+.bc-channel .bc-num{font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--accent)}
+.bc-channel h4{font-family:var(--font-display);font-size:var(--fs-base);margin-bottom:4px}
+.bc-channel p{font-size:var(--fs-xs);color:var(--ink-muted);line-height:1.5}
+
+/* ============================================================
+   模式 K · index 学术索引
+   全站内容变成可搜索的图书馆式索引，源于原站 117 微站
+   ============================================================ */
+.acad-index{display:none}
+html[data-mode="index"] #app > section .container > *:not(.section-head):not(.acad-index){display:none}
+html[data-mode="index"] #app > section .acad-index{display:block}
+.acad-index{border-top:2px solid var(--ink)}
+.idx-search{display:flex;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.idx-search input{flex:1;padding:12px 16px;font-size:var(--fs-base);border:1px solid var(--rule-strong);background:var(--paper-card);color:var(--ink);outline:none}
+.idx-search input:focus{border-color:var(--accent)}
+.idx-search button{padding:12px 22px;background:var(--ink);color:var(--paper-card);cursor:pointer;font-size:var(--fs-sm)}
+.idx-groups{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:400px}
+.idx-letters{display:flex;flex-direction:column;gap:2px;padding:20px;border-right:1px solid var(--rule)}
+.idx-letters button{text-align:left;padding:8px 12px;font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--ink-muted);cursor:pointer;transition:all var(--dur-fast)}
+.idx-letters button:hover,.idx-letters button.active{background:var(--accent);color:var(--accent-on)}
+.idx-results{padding:24px 32px}
+.idx-results h4{font-family:var(--font-display);font-size:var(--fs-lg);margin-bottom:18px}
+.idx-row{display:grid;grid-template-columns:60px 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:center;font-size:var(--fs-sm)}
+.idx-row .ir-no{font-family:var(--font-mono);color:var(--accent)}
+.idx-row a{color:var(--ink-soft);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idx-row a:hover{color:var(--accent)}
+.idx-row .ir-tag{font-size:var(--fs-xs);color:var(--ink-muted);padding:2px 8px;background:var(--paper-deep)}
+
+@media (max-width:991px){
+  .cal-cell{min-height:70px;padding:5px}
+  .cal-event{font-size:9px}
+  .broadcast{grid-template-columns:1fr}
+  .bc-list{border-left:none;border-top:1px solid var(--rule-strong)}
+  .idx-groups{grid-template-columns:1fr}
+  .idx-letters{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--rule)}
+}
+@media (max-width:640px){
+  .cal-cell{min-height:52px;padding:3px}
+  .cal-event{-webkit-line-clamp:1;font-size:8px;padding:2px 3px}
+  .idx-row{grid-template-columns:44px 1fr;gap:10px}
+  .idx-row .ir-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bc-screen .bc-live::before{animation:none}}
+
+/* 隐藏原资讯区尾部按钮（日历模式） */
+html[data-mode="calendar"] #news .news-list ~ div[style*="text-align:center"]{display:none}

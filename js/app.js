@@ -12,6 +12,17 @@
 
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stripDate=t=>t.replace(/^\d{4}-\d{2}-\d{2}\s*\/\s*/,'');
+  // 从真实文章标题提取会议日期与地点（原站把它们写在标题里）
+  function parseEvent(title){
+    const t=stripDate(title);
+    let date='';let city='';
+    const dm=t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})(?:[—\-至~](\d{1,2}))?日/);
+    if(dm){date=(dm[1]?dm[1]+'年':'')+dm[2]+'月'+dm[3]+(dm[4]?'-'+dm[4]:'')+'日'}
+    const cm=t.match(/【?((?:北京|上海|天津|重庆|西安|郑州|南昌|银川|石家庄|广州|深圳|南京|杭州|成都|武汉|长沙|济南|青岛|大连|沈阳|哈尔滨|昆明|贵阳|福州|厦门|合肥|太原|兰州|乌鲁木齐|呼和浩特|南宁|海口)[^\]】|，| |｜]{0,8})/);
+    if(cm)city=cm[1].replace(/(市|省)$/,'');
+    const isLive=/直播/.test(t);
+    return {date,city,isLive,clean:t};
+  }
   const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   /* ---------- 导航 ---------- */
@@ -47,6 +58,18 @@
     </div>`;
   }
 
+  // 资讯行：结构化显示日期/地点/直播（来自原站真实标题）
+  function newsRow(a,delay){
+    const e=parseEvent(a.title);
+    return `<a class="news-item" href="${esc(a.url)}" target="_blank" rel="noopener" data-reveal ${delay?`data-reveal-delay="${delay}"`:''}>
+      <span class="news-date">${esc(e.date||a.date||'通知')}</span>
+      <span class="news-cat">${esc(a.cat)}${e.isLive?' · 直播':''}</span>
+      <span class="news-title">${esc(e.clean)}</span>
+      ${e.city?`<span class="news-city">${esc(e.city)}</span>`:''}
+      <span class="news-arrow">${arrow}</span>
+    </a>`;
+  }
+
   function pageHero(chapter,label,title,desc){
     return `<section class="page-hero atmosphere"><div class="container">
       <div class="breadcrumb"><a href="#/home">首页</a><span>/</span><span>${esc(title)}</span></div>
@@ -68,7 +91,8 @@
           <div class="hero-copy">
             <div class="hero-kicker" data-enter="1"><span class="num">01</span><span class="bar"></span><span>学术会议数字化服务专家</span></div>
             <h1 class="hero-title" data-enter="2">让每一场学术会议<br>成为<em>智慧碰撞</em><br>的契机</h1>
-            <p class="hero-desc" data-enter="3">以数字化会议系统与专业会务执行，覆盖会前、会中、会后全流程，为学会、协会与医疗机构打造高效、安全、卓越的会议体验。</p>
+            <p class="hero-desc" data-enter="3">十二大服务系统，助力学术会议迈向更加高效、便捷、环保的未来。覆盖会前、会中、会后全流程，为学会、协会与医疗机构提供一站式会务管理 SaaS 云平台解决方案。</p>
+            <div class="hero-proof" data-enter="3"><span>主办方共同选择</span><span class="dp-sep"></span><span>参会人累计签到</span></div>
             <div class="hero-actions" data-enter="4">
               <a href="#/services" class="hero-primary">探索系统服务 ${arrow}</a>
               <a href="#/cases" class="hero-secondary">查看客户案例</a>
@@ -327,11 +351,7 @@
   function newsRows(){
     const list=document.getElementById('newsList'); if(!list)return;
     const pool=D.articles.filter(a=>newsState.cat==='all'||a.cat===newsState.cat);
-    list.innerHTML=pool.slice(0,newsState.shown).map(a=>`
-      <a class="news-item" href="${esc(a.url)}" target="_blank" rel="noopener">
-        <span class="news-date">${esc(a.date||'—')}</span><span class="news-cat">${esc(a.cat)}</span>
-        <span class="news-title">${esc(stripDate(a.title))}</span><span class="news-arrow">${arrow}</span>
-      </a>`).join('');
+    list.innerHTML=pool.slice(0,newsState.shown).map(a=>newsRow(a)).join('');
     const b=document.getElementById('loadMoreNews'); if(b)b.style.display=newsState.shown>=pool.length?'none':'inline-flex';
     observeReveal();
   }
