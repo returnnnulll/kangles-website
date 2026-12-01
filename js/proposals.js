@@ -9,7 +9,6 @@
   const dock=document.getElementById('themeDock');
   const trigger=document.getElementById('themeTrigger');
   const panel=document.getElementById('themePanel');
-  const closeBtn=document.getElementById('schemeClose');
   const grid=document.getElementById('proposalOptions');
   const detail=document.getElementById('proposalDetail');
 
@@ -64,6 +63,36 @@
       best:'资讯密集、强调阅读质感',
       strengths:['双栏排版直接呼应学术论文集，行业感极强','大段文字的可读性优于单栏','与年刊配色天然一致'],
       weaknesses:['双栏在小屏必须回退为单栏','图片展示空间受限']
+    },
+    {
+      id:'editorial-agenda', name:'学术年刊 · 议程', en:'Agenda', family:'颠覆交互',
+      theme:'editorial', mode:'agenda', sign:'editorial',
+      tag:'像翻阅会议手册，左右翻页浏览服务',
+      tags:['议程翻页','衬线','暖纸'],
+      idea:'学术会议手册的翻页 → 服务模块的议程卡',
+      best:'展会演示、逐项介绍服务',
+      strengths:['翻页交互契合会议议程的语境','一页一项，讲解节奏清晰','保留学术年刊的视觉资产'],
+      weaknesses:['内容需按页拆分，横向信息少','用户需主动翻页才能看全']
+    },
+    {
+      id:'editorial-poster', name:'学术年刊 · 壁报', en:'Poster', family:'颠覆交互',
+      theme:'editorial', mode:'poster', sign:'editorial',
+      tag:'像逛学术壁报区，全屏浏览会议案例',
+      tags:['壁报画廊','衬线','暖纸'],
+      idea:'学术会议的电子壁报展区 → 案例画廊',
+      best:'案例展示、视觉冲击力优先',
+      strengths:['壁报是学术会议标志性形式，行业感极强','大图展示案例，视觉冲击好','缩略图条让浏览有掌控感'],
+      weaknesses:['图片质量决定效果','文字信息展示有限']
+    },
+    {
+      id:'editorial-atlas', name:'学术年刊 · 导览', en:'Atlas Map', family:'颠覆交互',
+      theme:'editorial', mode:'atlas', sign:'editorial',
+      tag:'像会场导览图，点击节点探索系统',
+      tags:['导览图','衬线','暖纸'],
+      idea:'学术会议的会场导览图 → 系统服务地图',
+      best:'平台概览、技术评估',
+      strengths:['导览图形式让12个系统关系一目了然','点击节点的探索感强','会场导览与学术会议天然契合'],
+      weaknesses:['节点多时在小屏需紧凑布局','不适合长文本阅读']
     },
     {
       id:'venue', name:'会议现场', en:'Venue', family:'其他方向',
@@ -141,34 +170,26 @@
   function open(){dock.classList.add('open');trigger.setAttribute('aria-expanded','true')}
   function close(){dock.classList.remove('open');trigger.setAttribute('aria-expanded','false')}
 
-  /* ---------- 渲染方案网格 ---------- */
+  /* ---------- 渲染紧凑换肤列表 ---------- */
   function render(){
     if(!grid)return;
     const cur=current();
+    const countEl=document.getElementById('skinCount');
+    if(countEl)countEl.textContent=PROPOSALS.length+' 款';
     grid.innerHTML=PROPOSALS.map(p=>`
-      <button class="scheme-option ${cur===p.id?'active':''}" data-id="${p.id}" aria-label="切换到${p.name}">
-        <span class="opt-check">✓</span>
-        <span class="opt-preview pv-${p.id}"><span class="pv-line"></span><span class="pv-line"></span><span class="pv-line"></span><span class="pv-dot"></span></span>
-        <span class="opt-body">
-          <span class="opt-name">${p.name} <em>${p.en}</em></span>
-          <span class="opt-tag">${p.tag}</span>
-          <span class="opt-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</span>
-        </span>
+      <button class="skin-item" data-id="${p.id}" role="menuitemradio" aria-pressed="${cur===p.id}" title="${p.tag}｜${p.best}">
+        <span class="skin-swatch sw-${p.id}" aria-hidden="true"></span>
+        <span class="skin-name">${p.name}<small>${p.en}</small></span>
+        <span class="skin-check" aria-hidden="true">✓</span>
       </button>`).join('');
-    grid.querySelectorAll('.scheme-option').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.id,true)));
+    grid.querySelectorAll('.skin-item').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.id,true)));
     renderDetail(cur);
   }
 
   function renderDetail(id){
     if(!detail)return;
     const p=PROPOSALS.find(x=>x.id===id);if(!p)return;
-    detail.innerHTML=`
-      <div class="sd-head"><span class="sd-name">${p.name}</span><span class="sd-idea">${p.idea}</span></div>
-      <div class="sd-best"><strong>最适合</strong>${p.best}</div>
-      <div class="sd-cols">
-        <div class="sd-col plus"><h5>优势</h5><ul>${p.strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div>
-        <div class="sd-col"><h5>局限</h5><ul>${p.weaknesses.map(s=>`<li>${s}</li>`).join('')}</ul></div>
-      </div>`;
+    detail.innerHTML=`<strong>${p.name}</strong> · ${p.best}`;
   }
 
   function init(){
@@ -179,8 +200,7 @@
     root.setAttribute('data-sign',p.sign);
     render();
     trigger.addEventListener('click',()=>dock.classList.contains('open')?close():open());
-    if(closeBtn)closeBtn.addEventListener('click',close);
-    panel.addEventListener('click',e=>{if(e.target===panel||e.target.classList.contains('scheme-panel'))close()});
+    document.addEventListener('click',e=>{if(dock.classList.contains('open')&&!dock.contains(e.target))close()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

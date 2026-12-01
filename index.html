@@ -44,23 +44,14 @@
 </div>
 
 
-<!-- 统一方案切换器 -->
-<div class="theme-dock" id="themeDock">
-  <div class="scheme-panel" id="themePanel" role="dialog" aria-label="网站方案选择">
-   <div class="scheme-card">
-    <div class="scheme-head">
-      <div>
-        <div class="scheme-title">选择网站方案</div>
-        <div class="scheme-sub">一套完整体验 = 视觉 + 交互 + 内容呈现</div>
-      </div>
-      <button class="scheme-close" id="schemeClose" aria-label="关闭">&times;</button>
-    </div>
-    <div class="scheme-grid" id="proposalOptions"></div>
-    <div class="scheme-detail" id="proposalDetail"></div>
-   </div>
+<!-- 紧凑换肤控件 -->
+<div class="skin-dock" id="themeDock">
+  <div class="skin-pop" id="themePanel" role="menu" aria-label="网站风格切换">
+    <div class="skin-pop-head"><span>网站风格</span><span class="skin-count" id="skinCount">10 款</span></div>
+    <div class="skin-list" id="proposalOptions"></div>
+    <div class="skin-current" id="proposalDetail"></div>
   </div>
-  <button class="theme-trigger" id="themeTrigger" aria-label="切换网站方案" aria-expanded="false" aria-controls="themePanel">
-    <span class="trail" aria-hidden="true"></span>
+  <button class="skin-trigger" id="themeTrigger" aria-label="切换网站风格" aria-expanded="false" aria-controls="themePanel" aria-haspopup="menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
       <path d="M12 3a9 9 0 1 0 9 9c0 .8-.7 1.3-1.5 1.1l-1.5-.4a1.8 1.8 0 0 1-1.3-1.7c0-.5-.4-.9-.9-.9H15a3 3 0 0 1-3-3c0-1-.5-1.8-1.3-2.2A9 9 0 0 1 12 3z"/>
       <circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/>

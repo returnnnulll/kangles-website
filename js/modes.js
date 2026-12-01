@@ -91,6 +91,107 @@
     appEl.querySelectorAll('.about-copy, .detail-panel').forEach(el=>el.classList.add('is-columns'));
   }
 
+  /* ---------- agenda：议程翻页 ---------- */
+  function injectAgenda(){
+    const platform=document.getElementById('platform');
+    if(!platform||document.getElementById('agendaDeck'))return;
+    const container=platform.querySelector('.container');if(!container)return;
+    const box=document.createElement('div');
+    box.className='agenda-deck';box.id='agendaDeck';
+    const pages=D.services.slice(0,8).map((s,i)=>`
+      <article class="agenda-page">
+        <div class="ag-side">
+          <div class="ag-no">${String(i+1).padStart(2,'0')}</div>
+          <div class="ag-label">${esc(s.en)}</div>
+          <div class="ag-ico">${icon(s.icon,48)}</div>
+        </div>
+        <div class="ag-main">
+          <h3>${esc(s.name)}</h3>
+          <p>${esc(s.desc)}</p>
+          <div class="ag-features">${s.features.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+        </div>
+      </article>`).join('');
+    box.innerHTML=`<div class="agenda-track" id="agendaTrack">${pages}</div>
+      <div class="agenda-nav">
+        <button id="agPrev" aria-label="上一项">← 上一项</button>
+        <span class="agenda-counter"><b id="agCur">01</b> / 08</span>
+        <button id="agNext" aria-label="下一项">下一项 →</button>
+      </div>`;
+    container.appendChild(box);
+    let idx=0;const track=document.getElementById('agendaTrack');
+    function go(n){
+      idx=Math.max(0,Math.min(7,n));
+      track.style.transform=`translateX(-${idx*100}%)`;
+      document.getElementById('agCur').textContent=String(idx+1).padStart(2,'0');
+      document.getElementById('agPrev').disabled=idx===0;
+      document.getElementById('agNext').disabled=idx===7;
+    }
+    document.getElementById('agPrev').addEventListener('click',()=>go(idx-1));
+    document.getElementById('agNext').addEventListener('click',()=>go(idx+1));
+    go(0);
+  }
+
+  /* ---------- poster：壁报画廊 ---------- */
+  function injectPoster(){
+    const casesSec=document.getElementById('cases');
+    if(!casesSec||document.getElementById('posterGallery'))return;
+    const container=casesSec.querySelector('.container');if(!container)return;
+    const imgs=D.images.cases;
+    const box=document.createElement('div');
+    box.className='poster-gallery';box.id='posterGallery';
+    box.innerHTML=`<div class="poster-stage"><figure class="poster-frame" id="posterFrame">
+        <img id="posterImg" src="${imgs[0]}" alt="会议壁报 1">
+        <figcaption><small id="posterNo">POSTER 01</small>学术会议案例</figcaption>
+      </figure></div>
+      <div class="poster-controls">
+        <button id="posterPrev" aria-label="上一张壁报">← 上一张</button>
+        <span class="pc-count" id="posterCount">01 / ${String(imgs.length).padStart(2,'0')}</span>
+        <button id="posterNext" aria-label="下一张壁报">下一张 →</button>
+      </div>
+      <div class="poster-thumbs" id="posterThumbs">
+        ${imgs.map((src,i)=>`<button data-i="${i}" class="${i===0?'active':''}" aria-label="查看第${i+1}张"><img src="${src}" alt="" loading="lazy"></button>`).join('')}
+      </div>`;
+    container.appendChild(box);
+    let idx=0;
+    function show(n){
+      idx=(n+imgs.length)%imgs.length;
+      document.getElementById('posterImg').src=imgs[idx];
+      document.getElementById('posterNo').textContent='POSTER '+String(idx+1).padStart(2,'0');
+      document.getElementById('posterCount').textContent=String(idx+1).padStart(2,'0')+' / '+String(imgs.length).padStart(2,'0');
+      document.querySelectorAll('#posterThumbs button').forEach((b,i)=>b.classList.toggle('active',i===idx));
+    }
+    document.getElementById('posterPrev').addEventListener('click',()=>show(idx-1));
+    document.getElementById('posterNext').addEventListener('click',()=>show(idx+1));
+    document.querySelectorAll('#posterThumbs button').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.i))));
+    show(0);
+  }
+
+  /* ---------- atlas：会场导览图 ---------- */
+  function injectAtlas(){
+    const platform=document.getElementById('platform');
+    if(!platform||document.getElementById('atlasMap'))return;
+    const container=platform.querySelector('.container');if(!container)return;
+    const svcs=D.services.slice(0,12);
+    const box=document.createElement('div');
+    box.className='atlas-map';box.id='atlasMap';
+    box.innerHTML=`<div class="atlas-floor">
+        ${svcs.map((s,i)=>`<button class="atlas-node ${i===0?'active':''}" data-i="${i}" aria-label="${esc(s.name)}">
+          <span class="an-ico">${icon(s.icon,22)}</span><span class="an-name">${esc(s.name)}</span>
+        </button>`).join('')}
+      </div>
+      <div class="atlas-info" id="atlasInfo"></div>`;
+    container.appendChild(box);
+    function select(i){
+      const s=svcs[i];if(!s)return;
+      document.querySelectorAll('.atlas-node').forEach((n,j)=>n.classList.toggle('active',i===j));
+      document.getElementById('atlasInfo').innerHTML=`<div class="ai-no">${String(i+1).padStart(2,'0')}</div>
+        <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+        <ul>${s.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+    }
+    document.querySelectorAll('.atlas-node').forEach(n=>n.addEventListener('click',()=>select(Number(n.dataset.i))));
+    select(0);
+  }
+
   /* ---------- 清理旧的模式专属 UI ---------- */
   function cleanModeUI(){
     const rail=document.getElementById('focusRail');if(rail)rail.remove();
@@ -100,6 +201,9 @@
     const axis=document.querySelector('.page-timeline');if(axis)axis.remove();
     document.querySelectorAll('.tl-node').forEach(n=>n.remove());
     document.querySelectorAll('.is-columns').forEach(el=>el.classList.remove('is-columns'));
+    const ag=document.getElementById('agendaDeck');if(ag)ag.remove();
+    const pg=document.getElementById('posterGallery');if(pg)pg.remove();
+    const am=document.getElementById('atlasMap');if(am)am.remove();
   }
 
   /* ---------- 统一注入 ---------- */
@@ -110,6 +214,9 @@
     if(mode==='explore')injectExploreConsole();
     if(mode==='timeline')injectTimeline();
     if(mode==='columns')injectColumns();
+    if(mode==='agenda')injectAgenda();
+    if(mode==='poster')injectPoster();
+    if(mode==='atlas')injectAtlas();
   }
 
   /* ---------- focus 滚动状态 ---------- */
