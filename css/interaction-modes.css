@@ -171,3 +171,62 @@ html[data-theme="tech"] .focus-rail{border-left:1px solid var(--rule-strong)}
 /* 有底衬后统一用常规文字色，不再依赖 on-dark 状态 */
 .focus-rail.on-dark button{color:var(--ink-muted)}
 .focus-rail.on-dark button.active{color:var(--accent)}
+
+/* ============================================================
+   模式 D · timeline 长卷叙事
+   左侧固定时间轴 + 节点，内容整体右移，像展开的会议日程
+   ============================================================ */
+html[data-mode="timeline"] #app{position:relative}
+html[data-mode="timeline"] .page-timeline{
+  display:block;position:absolute;left:calc(50% - var(--container)/2 + 16px);top:0;bottom:0;width:2px;z-index:1;pointer-events:none;
+}
+html[data-mode="timeline"] .page-timeline .tl-line{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--accent);opacity:.4}
+.tl-node{display:none}
+html[data-mode="timeline"] .tl-node{
+  display:flex;align-items:center;gap:0;position:absolute;left:-64px;top:0;z-index:3;
+  transform:translate(0,28px);
+}
+html[data-mode="timeline"] .tl-node .tl-tag{display:none}
+.tl-node .tl-dot{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--accent);flex-shrink:0}
+.tl-node .tl-tag{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--accent);background:var(--paper);padding:3px 10px;border-radius:var(--r-full);letter-spacing:.05em}
+html[data-mode="timeline"] #app > section{position:relative;padding-left:80px}
+html[data-mode="timeline"] #app > section .container{position:relative;z-index:2}
+html[data-mode="timeline"] .hero .container,
+html[data-mode="timeline"] .page-hero .container{padding-left:0}
+@media (max-width:991px){
+  html[data-mode="timeline"] .page-timeline{left:24px}
+  html[data-mode="timeline"] #app > section{padding-left:56px}
+  html[data-mode="timeline"] .tl-node{left:-40px;transform:translate(0,18px)}
+}
+html[data-mode="timeline"] .hero-ghost{display:none}
+
+/* ============================================================
+   模式 E · columns 双栏排版
+   报纸式双栏正文，呼应学术论文集
+   ============================================================ */
+html[data-mode="columns"] .about-copy,
+html[data-mode="columns"] .detail-panel{column-count:2;column-gap:48px;column-rule:1px solid var(--rule)}
+html[data-mode="columns"] .about-copy > *,
+html[data-mode="columns"] .detail-panel > *{break-inside:avoid}
+html[data-mode="columns"] .about-copy .eyebrow,
+html[data-mode="columns"] .about-copy .section-title{column-span:all}
+html[data-mode="columns"] .about-figure{display:none}
+html[data-mode="columns"] .detail-panel{grid-template-columns:1fr;display:block}
+html[data-mode="columns"] .service-body p{column-count:1;font-family:var(--font-display);font-size:var(--fs-base)}
+@media (max-width:767px){
+  html[data-mode="columns"] .about-copy,
+  html[data-mode="columns"] .detail-panel,
+  html[data-mode="columns"] .service-body p{column-count:1;column-rule:none}
+}
+
+/* columns 模式：服务列表也变为双栏文字网格 */
+html[data-mode="columns"] #platform .service-list{grid-template-columns:1fr 1fr}
+html[data-mode="columns"] .service-body p{max-width:none;font-size:var(--fs-base);line-height:1.7}
+html[data-mode="columns"] .about-grid{grid-template-columns:1fr}
+html[data-mode="columns"] .about-figure{display:block;max-width:620px}
+@media (max-width:767px){
+  html[data-mode="columns"] #platform .service-list{grid-template-columns:1fr}
+}
+
+/* timeline 模式隐藏会溢出的装饰字（与时间轴构成冲突） */
+html[data-mode="timeline"] .hero-ghost{display:none}
