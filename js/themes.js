@@ -59,6 +59,8 @@
     if(metaTheme)metaTheme.setAttribute('content',themeColors[current()]);
     trigger.addEventListener('click',()=>dock.classList.contains('open')?close():open());
     document.addEventListener('click',e=>{if(!dock.contains(e.target))close()});
+    // 响应外部主题变化（如脚本直接设置 data-theme），保持面板选中态同步
+    window.addEventListener('themechange',render);
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape')close();
       // 键盘可达：触发按钮聚焦时，方向键切换主题
