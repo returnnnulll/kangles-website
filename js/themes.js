@@ -20,6 +20,16 @@
 
   const themeColors={editorial:'#12203a',tech:'#0a1d38',minimal:'#111111',oriental:'#1c1a17'};
   const check='<svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  const MODE_ICONS={
+    classic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+    focus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+    explore:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'
+  };
+  const MODES=[
+    {id:'classic',name:'经典浏览',desc:'自由滚动 · 信息完整'},
+    {id:'focus',name:'沉浸聚焦',desc:'全屏分章 · 叙事引导'},
+    {id:'explore',name:'探索工作台',desc:'服务矩阵 · 交互体验'}
+  ];
 
   function current(){return root.getAttribute('data-theme')||'editorial'}
 
@@ -32,6 +42,34 @@
       </button>`).join('');
     options.querySelectorAll('.theme-option').forEach(btn=>{
       btn.addEventListener('click',()=>apply(btn.dataset.themeId));
+    });
+    // 交互方式选项
+    const modeOpts=document.getElementById('modeOptions');
+    if(modeOpts){
+      const curMode=window.getMode?window.getMode():'classic';
+      modeOpts.innerHTML=MODES.map(m=>`
+        <button class="theme-option ${curMode===m.id?'active':''}" data-mode-id="${m.id}" role="menuitem" aria-label="切换到${m.name}交互">
+          <span class="theme-swatch sw-mode">${MODE_ICONS[m.id]}</span>
+          <span class="theme-meta"><span class="theme-name">${m.name}</span><span class="theme-desc">${m.desc}</span></span>
+          ${check}
+        </button>`).join('');
+      modeOpts.querySelectorAll('.theme-option').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          if(window.setMode)window.setMode(btn.dataset.modeId,true);
+          renderModes();
+        });
+      });
+    }
+  }
+
+  function renderModes(){
+    const modeOpts=document.getElementById('modeOptions');
+    if(!modeOpts)return;
+    const curMode=window.getMode?window.getMode():'classic';
+    modeOpts.querySelectorAll('.theme-option').forEach(b=>{
+      const on=b.dataset.modeId===curMode;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',String(on));
     });
   }
 
@@ -61,6 +99,14 @@
     document.addEventListener('click',e=>{if(!dock.contains(e.target))close()});
     // 响应外部主题变化（如脚本直接设置 data-theme），保持面板选中态同步
     window.addEventListener('themechange',render);
+    window.addEventListener('modechange',renderModes);
+    // 双标签切换
+    document.querySelectorAll('.panel-tab').forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        document.querySelectorAll('.panel-tab').forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab))});
+        document.querySelectorAll('.panel-pane').forEach(p=>p.classList.toggle('active',p.id===tab.dataset.tab+'Pane'));
+      });
+    });
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape')close();
       // 键盘可达：触发按钮聚焦时，方向键切换主题

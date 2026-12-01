@@ -380,6 +380,7 @@
     handleHeader(); bindPageEvents();
     if(id==='news')newsRows(); if(id==='conferences')confRows();
     observeReveal(); playEnter(); closeMenu();
+    window.dispatchEvent(new CustomEvent('viewrender'));
   }
   function handleHeader(){header.classList.toggle('scrolled',window.scrollY>40)}
   function closeMenu(){navMenu.classList.remove('open');navToggle.setAttribute('aria-expanded','false');document.getElementById('menuIcon').setAttribute('d','M4 7h16M4 12h16M4 17h16')}

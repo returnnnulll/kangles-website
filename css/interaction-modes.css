@@ -1,0 +1,173 @@
+/* ============================================================
+   交互模式 · 三种浏览范式
+   html[data-mode] = classic | focus | explore
+   复用同一 DOM 与内容，仅改变呈现与交互
+   ============================================================ */
+
+/* ============================================================
+   模式 B · focus 沉浸聚焦
+   全屏分章 + 吸附滚动 + 右侧进度导航
+   ============================================================ */
+html[data-mode="focus"]{scroll-snap-type:y proximity}
+html[data-mode="focus"] body{scroll-snap-type:y proximity}
+
+/* 首页各章节占满视口 */
+html[data-mode="focus"] #app > section{scroll-snap-align:start;min-height:100svh}
+html[data-mode="focus"] #app > section.hero{min-height:100svh}
+html[data-mode="focus"] #app > section.section{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:100svh;padding-block:var(--sp-8);
+}
+html[data-mode="focus"] #app > section.section > .container{width:100%}
+/* 聚焦模式收紧内容，避免一屏塞不下 */
+html[data-mode="focus"] #app > section .section-head{margin-bottom:var(--sp-6)}
+html[data-mode="focus"] #app > section .service-list{grid-template-columns:repeat(2,1fr)}
+html[data-mode="focus"] #app > section .service-row{padding-block:18px}
+html[data-mode="focus"] #app > section .case-item img{aspect-ratio:16/9}
+html[data-mode="focus"] #app > section .news-item{padding-block:14px}
+
+/* 侧边进度导航 */
+.focus-rail{
+  position:fixed;right:34px;top:50%;transform:translateY(-50%);
+  z-index:1200;display:none;flex-direction:column;gap:4px;align-items:flex-end;
+}
+html[data-mode="focus"] .focus-rail{display:flex}
+.focus-rail button{
+  display:flex;align-items:center;gap:10px;padding:6px 0;
+  color:var(--ink-muted);font-size:11px;letter-spacing:.08em;
+  background:none;cursor:pointer;transition:color var(--dur-fast);
+}
+.focus-rail .rail-label{opacity:0;transform:translateX(6px);transition:all var(--dur-fast) var(--ease-out);white-space:nowrap}
+.focus-rail button:hover .rail-label,.focus-rail button.active .rail-label{opacity:1;transform:none}
+.focus-rail .rail-dot{
+  width:8px;height:8px;border:1px solid currentColor;background:transparent;
+  transform:rotate(45deg);transition:all var(--dur-base) var(--ease-out);flex-shrink:0;
+}
+.focus-rail button.active{color:var(--accent)}
+.focus-rail button.active .rail-dot{background:var(--accent);border-color:var(--accent);transform:rotate(45deg) scale(1.5)}
+.focus-rail button:hover{color:var(--ink)}
+/* 深色 Hero 上时进度条反白 */
+.focus-rail.on-dark{color:var(--dark-text-dim)}
+.focus-rail.on-dark button{color:var(--dark-text-dim)}
+.focus-rail.on-dark button.active{color:var(--on-dark-accent)}
+.focus-rail.on-dark button .rail-dot{border-color:currentColor}
+
+/* 顶部进度条 */
+.focus-progress{
+  position:fixed;top:0;left:0;height:3px;z-index:1100;
+  background:var(--accent);width:0;transition:width .15s linear;
+  display:none;
+}
+html[data-mode="focus"] .focus-progress{display:block}
+.focus-progress.on-dark{background:var(--on-dark-accent)}
+
+/* 平板以下关闭吸附，避免体验生硬 */
+@media (max-width:991px){
+  html[data-mode="focus"],html[data-mode="focus"] body{scroll-snap-type:none}
+  html[data-mode="focus"] #app > section{min-height:auto}
+  html[data-mode="focus"] #app > section.section{min-height:auto;padding-block:var(--sp-9)}
+  .focus-rail{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-mode="focus"],html[data-mode="focus"] body{scroll-snap-type:none}
+}
+
+/* ============================================================
+   模式 C · explore 探索工作台
+   首页服务区变为矩阵选择器 + 详情面板，像操作 SaaS
+   ============================================================ */
+.explore-console{display:none}
+html[data-mode="explore"] #platform .service-list{display:none}
+html[data-mode="explore"] #platform .explore-console{display:grid}
+
+.explore-console{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0;border:1px solid var(--rule-strong);background:var(--paper-card);
+}
+/* 左：模块矩阵 */
+.explore-matrix{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-right:1px solid var(--rule-strong);
+}
+.explore-cell{
+  min-height:112px;padding:20px;cursor:pointer;position:relative;
+  border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast);
+  background:var(--paper-card);text-align:left;
+}
+.explore-cell:nth-child(3n){border-right:none}
+.explore-cell .ec-idx{font-family:var(--font-serif-latin);font-style:italic;font-size:var(--fs-sm);color:var(--ink-faint);transition:color var(--dur-fast)}
+.explore-cell .ec-ico{color:var(--ink-soft);margin-bottom:10px;transition:color var(--dur-fast)}
+.explore-cell .ec-ico svg{width:26px;height:26px}
+.explore-cell .ec-name{font-family:var(--font-display);font-size:var(--fs-sm);font-weight:600;line-height:1.4;color:var(--ink)}
+.explore-cell:hover,.explore-cell.active{background:var(--accent);color:var(--accent-on)}
+.explore-cell:hover .ec-idx,.explore-cell.active .ec-idx,
+.explore-cell:hover .ec-ico,.explore-cell.active .ec-ico,
+.explore-cell:hover .ec-name,.explore-cell.active .ec-name{color:var(--accent-on)}
+.explore-cell .ec-live{position:absolute;top:12px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity var(--dur-fast)}
+.explore-cell.active .ec-live{opacity:1;background:var(--accent-on)}
+
+/* 右：详情面板 */
+.explore-detail{padding:40px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.explore-detail::before{
+  content:attr(data-big);position:absolute;right:-10px;top:-40px;
+  font-family:var(--font-serif-latin);font-style:italic;font-size:11rem;line-height:1;
+  color:var(--accent-soft);pointer-events:none;user-select:none;
+}
+.ed-eyebrow{font-size:var(--fs-xs);letter-spacing:var(--ls-caps);color:var(--accent);text-transform:uppercase;font-weight:600;margin-bottom:14px;position:relative}
+.ed-title{font-family:var(--font-display);font-size:var(--fs-3xl);margin-bottom:16px;position:relative;line-height:1.2}
+.ed-desc{font-size:var(--fs-base);line-height:1.85;color:var(--ink-muted);margin-bottom:26px;position:relative;max-width:44ch}
+.ed-features{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.ed-features span{
+  font-size:var(--fs-sm);padding:7px 14px;border:1px solid var(--rule-strong);
+  color:var(--ink-soft);border-radius:var(--r-full);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.ed-features span::before{content:"";width:4px;height:4px;background:var(--accent);border-radius:50%}
+.ed-cta{margin-top:32px;position:relative}
+
+/* 探索模式提示条 */
+.explore-hint{
+  display:none;align-items:center;gap:10px;font-size:var(--fs-xs);color:var(--ink-muted);
+  margin-bottom:18px;letter-spacing:.04em;
+}
+html[data-mode="explore"] .explore-hint{display:flex}
+.explore-hint .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:explorePulse 1.8s infinite}
+@keyframes explorePulse{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}50%{box-shadow:0 0 0 6px transparent}}
+
+@media (max-width:991px){
+  .explore-console{grid-template-columns:1fr}
+  .explore-matrix{border-right:none;border-bottom:1px solid var(--rule-strong)}
+  .explore-detail{padding:30px}
+  .explore-detail::before{font-size:7rem}
+}
+@media (max-width:767px){
+  .explore-matrix{grid-template-columns:repeat(2,1fr)}
+  .explore-cell:nth-child(3n){border-right:1px solid var(--rule)}
+  .explore-cell:nth-child(2n){border-right:none}
+  .explore-cell{min-height:96px;padding:16px}
+  .ed-title{font-size:var(--fs-2xl)}
+}
+
+/* ============================================================
+   模式切换时的整体过渡
+   ============================================================ */
+html.mode-transition #app{opacity:.35;transition:opacity .2s var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  html.mode-transition #app{transition:none}
+  .explore-hint .pulse{animation:none}
+}
+
+/* explore 模式隐藏原服务列表的尾部按钮（详情面板已提供入口） */
+html[data-mode="explore"] #platform .service-list ~ div[style*="text-align:center"]{display:none}
+
+/* 进度导航可读性：半透明底衬 */
+.focus-rail{padding:12px 10px;background:var(--header-scrolled-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-theme="editorial"] .focus-rail,
+html[data-theme="minimal"] .focus-rail,
+html[data-theme="oriental"] .focus-rail{border-left:1px solid var(--rule)}
+html[data-theme="tech"] .focus-rail{border-left:1px solid var(--rule-strong)}
+/* 有底衬后统一用常规文字色，不再依赖 on-dark 状态 */
+.focus-rail.on-dark button{color:var(--ink-muted)}
+.focus-rail.on-dark button.active{color:var(--accent)}

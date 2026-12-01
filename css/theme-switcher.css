@@ -94,3 +94,40 @@ html[data-theme="oriental"] .theme-panel{border-radius:6px}
   .theme-trigger,.theme-trigger svg,.theme-panel,.theme-option,.theme-check,.theme-trigger .trail{transition:none}
   .theme-trigger:hover{transform:none}
 }
+
+/* ============================================================
+   双标签面板：视觉风格 / 交互方式
+   ============================================================ */
+.panel-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--rule);margin:-2px -2px 12px;
+}
+.panel-tab{
+  flex:1;padding:9px 6px;font-size:var(--fs-xs);font-weight:600;
+  color:var(--ink-muted);border-bottom:2px solid transparent;
+  cursor:pointer;transition:all var(--dur-fast);
+}
+.panel-tab:hover{color:var(--ink)}
+.panel-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.panel-body{position:relative}
+.panel-pane{display:none}
+.panel-pane.active{display:block}
+.panel-pane .panel-head{padding-top:2px}
+
+/* 交互方式选项的迷你图标 */
+.sw-mode{background:var(--paper-deep);color:var(--ink);border:1px solid var(--rule-strong)}
+.sw-mode svg{width:20px;height:20px}
+
+/* 触发图标随交互模式变化 */
+html[data-mode="classic"] .theme-trigger .mode-glyph{display:none}
+.theme-trigger .palette-glyph{width:24px;height:24px}
+.theme-trigger .focus-glyph,.theme-trigger .explore-glyph{display:none;width:24px;height:24px}
+html[data-mode="focus"] .theme-trigger .palette-glyph,
+html[data-mode="focus"] .theme-trigger .explore-glyph{display:none}
+html[data-mode="focus"] .theme-trigger .focus-glyph{display:block}
+html[data-mode="explore"] .theme-trigger .palette-glyph,
+html[data-mode="explore"] .theme-trigger .focus-glyph{display:none}
+html[data-mode="explore"] .theme-trigger .explore-glyph{display:block}
+
+@media (prefers-reduced-motion:reduce){
+  .panel-tab,.panel-pane{transition:none}
+}
